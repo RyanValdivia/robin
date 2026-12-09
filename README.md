@@ -3,8 +3,19 @@
 Asistente personal con Claude — memoria propia (vault markdown + Postgres +
 pgvector), router híbrido por capacidad (DIRECT sin LLM / KNOWLEDGE vía Groq /
 AGENT vía Claude Agent SDK con GitHub/Bash/Browser), recordatorios proactivos,
-corriendo 24/7 en VPS propio, hoy por Telegram. Arquitectura completa en
-`C:\Users\LENOVO\.claude\plans\quisiera-hacer-algo-asi-squishy-kurzweil.md`.
+corriendo 24/7 en VPS propio, hoy por Telegram.
+
+> Proyecto personal e individual. Es mi asistente de uso diario, no un producto con usuarios. La Web UI (`robin.rvaldiviase.com`) no es pública: queda detrás de autenticación en mi VPS, así que no hay demo abierta.
+
+```mermaid
+flowchart LR
+  T[Telegram / CLI / Web UI] --> R{Router por capacidad}
+  R -- DIRECT --> D[Respuesta sin LLM]
+  R -- KNOWLEDGE --> G[Groq]
+  R -- AGENT --> A[Claude Agent SDK<br/>GitHub / Bash / Browser MCP]
+  R --> M[(Memoria<br/>vault markdown + Postgres/pgvector)]
+  S[Scheduler] --> T
+```
 
 ## Estado: V6 completa, V7 (Web UI) lista, corriendo 24/7 en el VPS
 
@@ -52,6 +63,15 @@ Importa `src/brain/*` directo (paths `@brain/*`/`@config` en
 `web/tsconfig.json`) — sigue necesitando Postgres/Redis/whisper/piper
 levantados (paso de arriba) para que todas las tabs funcionen.
 
+## Pruebas
+
+```
+npm test          # 15 pruebas (node:test vía tsx): router heurístico y memoria
+npx tsc --noEmit
+```
+
+El workflow de CI ejecuta ambos en cada PR.
+
 ## Deploy en VPS
 
 Ver `DEPLOY.md`.
@@ -67,3 +87,7 @@ Ver `DEPLOY.md`.
   importa `src/brain/*` directo.
 - `memory/` — vault de conocimiento (fuente de verdad). Editable a mano (Obsidian
   compatible) o por Robin mismo cuando le pedís que recuerde algo.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
